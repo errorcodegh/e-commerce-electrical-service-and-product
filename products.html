@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="product.css">
+<title>ElectroHub Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --primary: #f1c40f;
+  --bg-dark: #0d1117;
+  --bg-light: #161b22;
+  --text-light: #f8f8f8;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+/* HEADER */
+header {
+  background: var(--bg-light);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+}
+
+header h1 {
+  color: var(--primary);
+  font-size: 1.5rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+/* SEARCH BAR */
+.search-bar {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.search-bar input {
+  width: 60%;
+  max-width: 400px;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  outline: none;
+}
+
+/* CATEGORY FILTER */
+.categories {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.categories button {
+  background: var(--bg-light);
+  color: var(--text-light);
+  border: 1px solid var(--primary);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  margin: 0.3rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.categories button:hover,
+.categories button.active {
+  background: var(--primary);
+  color: #000;
+}
+
+/* PRODUCT GRID */
+.store {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.product {
+  background: var(--bg-light);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+}
+
+.product img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.product-content {
+  padding: 1rem;
+  text-align: center;
+}
+
+.product-content h3 {
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.product-content p {
+  margin: 0.3em 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.product-content button {
+  background: var(--primary);
+  color: #000;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.product-content button:hover {
+  background: #f9e26a;
+}
+
+/* CART ICON */
+.cart {
+  position: relative;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: var(--primary);
+  color: #000;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* CART MODAL */
+.cart-modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 17, 23, 0.95);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.cart-modal.active {
+  display: flex;
+}
+
+.cart-box {
+  background: var(--bg-light);
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+}
+
+.cart-items {
+  margin-top: 1em;
+  max-height: 200px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.cart-items div {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.5em 0;
+}
+
+.total {
+  font-weight: bold;
+  color: var(--primary);
+  margin-top: 1em;
+}
+
+.cart-box button {
+  margin-top: 1.2em;
+  background: var(--primary);
+  color: #000;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.close-btn {
+  margin-top: 1em;
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1><i class="fa-solid fa-bolt"></i> ElectroHub Store</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="signin.php" id="login-btn">Sign In</a>
+    <div class="cart" id="cart-btn">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="cart-count" id="cart-count">0</span>
+    </div>
+  </nav>
+</header>
+
+<!-- SEARCH BAR -->
+<div class="search-bar">
+  <input type="text" id="search" placeholder="Search products...">
+</div>
+
+<!-- CATEGORY FILTER -->
+<div class="categories">
+  <button class="active" onclick="filterCategory('all')">All</button>
+  <button onclick="filterCategory('lighting')">Lighting</button>
+  <button onclick="filterCategory('tools')">Tools</button>
+  <button onclick="filterCategory('wiring')">Wiring</button>
+  <button onclick="filterCategory('appliances')">Appliances</button>
+</div>
+
+<!-- STORE -->
+<section class="store" id="store"></section>
+
+<!-- CART MODAL -->
+<div class="cart-modal" id="cart-modal">
+  <div class="cart-box">
+    <h2>Your Cart</h2>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="total" id="cart-total">Total: $0</div>
+    <button class="close-btn" onclick="toggleCart()">Close</button>
+  </div>
+</div>
+
+<script>
+// Simulate login status (replace this with PHP session check)
+let loggedIn = false;
+
+// Example PHP session integration:
+// In real PHP, you’d set:
+// loggedIn = <?php echo isset($_SESSION['user_id']) ? 'true' : 'false'; ?>;
+
+const products = [
+  { name: "LED Bulb", price: 5, img: "https://images.unsplash.com/photo-1607860108855-0e90a0c9c046?auto=format&fit=crop&w=700&q=60", category: "lighting" },
+  { name: "Ceiling Fan", price: 45, img: "https://images.unsplash.com/photo-1622547748225-4c3b56522b67?auto=format&fit=crop&w=800&q=60", category: "appliances" },
+  { name: "Electric Drill", price: 80, img: "https://images.unsplash.com/photo-1597006163336-c38e8f3dcdf4?auto=format&fit=crop&w=800&q=60", category: "tools" },
+  { name: "Electrical Wire Roll", price: 30, img: "https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&w=800&q=60", category: "wiring" },
+];
+
+let cart = [];
+
+function displayProducts(list) {
+  const store = document.getElementById('store');
+  store.innerHTML = "";
+  list.forEach(p => {
+    store.innerHTML += `
+      <div class="product" data-category="${p.category}">
+        <img src="${p.img}" alt="${p.name}">
+        <div class="product-content">
+          <h3>${p.name}</h3>
+          <p>$${p.price}</p>
+          <button onclick="handleAddToCart('${p.name}', ${p.price})">Add to Cart</button>
+        </div>
+      </div>
+    `;
+  });
+}
+displayProducts(products);
+
+function filterCategory(category) {
+  document.querySelectorAll(".categories button").forEach(btn => btn.classList.remove("active"));
+  event.target.classList.add("active");
+  if (category === "all") return displayProducts(products);
+  const filtered = products.filter(p => p.category === category);
+  displayProducts(filtered);
+}
+
+document.getElementById('search').addEventListener('input', e => {
+  const term = e.target.value.toLowerCase();
+  const filtered = products.filter(p => p.name.toLowerCase().includes(term));
+  displayProducts(filtered);
+});
+
+// CART FUNCTIONS
+function handleAddToCart(name, price) {
+  if (!loggedIn) {
+    alert("⚠️ Please sign in to add items to your cart.");
+    window.location.href = "signin.php";
+    return;
+  }
+  addToCart(name, price);
+}
+
+function addToCart(name, price) {
+  cart.push({ name, price });
+  updateCart();
+}
+
+const cartItems = document.getElementById('cart-items');
+const cartCount = document.getElementById('cart-count');
+const cartTotal = document.getElementById('cart-total');
+
+function updateCart() {
+  cartItems.innerHTML = "";
+  let total = 0;
+  cart.forEach(item => {
+    total += item.price;
+    cartItems.innerHTML += `<div><span>${item.name}</span><span>$${item.price}</span></div>`;
+  });
+  cartCount.innerText = cart.length;
+  cartTotal.innerText = `Total: $${total}`;
+}
+
+function toggleCart() {
+  document.getElementById('cart-modal').classList.toggle('active');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="electrotest.css">
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ElectroHub – Electrical Parts & Services</title>
+<meta name="description" content="ElectroHub - Your trusted source for electrical components, installations, and maintenance services.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo"><i class="fa-solid fa-bolt"></i> ElectroHub</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home 🏠</a></li>
+    <li><a href="#services">Products 🛒</a></li>
+    <li><a href="#contact">Contact 📞</a></li>
+    <li><a href="#contact">Reviews ⭐</a></li>
+    <li><a href="#contact">About ℹ️</a></li>
+  </ul>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+  <button id="icon" aria-label="Menu"><i class="fa fa-bars"></i></button>
+</nav>
+
+<section id="hero" class="hero"><br><br><br><br>
+  <h2>Powering Homes & Industries</h2><br>
+  <p>Sales • Repairs • Installation • Maintenance</p><br>
+  <button class="cta" id="getStartedBtn">Get Started</button><br>
+
+  <div class="choice-buttons" id="choiceButtons">
+    <button id="serviceBtn"><i class="fa-solid fa-plug"></i> Services</button>
+    <button id="productBtn" href="product.php"><i class="fa-solid fa-box"></i> Products</button>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+  <div class="about-content">
+    <h2>About Us</h2>
+    <p>
+      At <strong>ElectroHub Engineering</strong>, we deliver innovative electrical and electronic solutions for homes, industries, and businesses.
+      Our team excels in power systems, solar installations, automation, and industrial wiring — making every project efficient, safe, and sustainable.
+    </p>
+
+    <div class="about-highlights">
+      <div><i class="fa-solid fa-bolt"></i> Certified Electrical Engineers</div>
+      <div><i class="fa-solid fa-plug"></i> Industrial & Domestic Wiring</div>
+      <div><i class="fa-solid fa-solar-panel"></i> Renewable Energy Solutions</div>
+      <div><i class="fa-solid fa-wrench"></i> 24/7 Maintenance Support</div>
+    </div>
+  </div>
+
+  <!-- Animated Mission / Aims -->
+  <div class="mission-section">
+    <div class="mission-card mission">
+      <h3>Our Mission</h3>
+      <p>
+        To empower communities with safe, reliable, and sustainable electrical engineering solutions — delivering innovation that sparks progress and trust.
+      </p>
+    </div>
+
+    <div class="mission-card aims">
+      <h3>Our Aims</h3>
+      <p>
+        To redefine electrical service excellence through precision engineering, technology-driven design, and unmatched customer satisfaction.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div id="divbod">
+<div class="slider-container">
+  <div class="slider" id="slider">
+    <div class="slide">
+      <img src="generator.jpg" alt="">
+      <h3>Portable Generator</h3>
+      <p>$450</p>
+      <button onclick="propage()">Order Now</button>
+    </div>
+    <div class="slide">
+      <img src="iron.jpg" alt="">
+      <h3>Switch Panel</h3>
+      <p>$180</p>
+      <button onclick="propage()">Order Now</button>
+    </div>
+    <div class="slide">
+      <img src="power_station.jpg" alt="">
+      <h3>LED Bulb Pack</h3>
+      <p>$25</p>
+      <button onclick="propage()">Order Now</button>
+    </div>
+    <div class="slide">
+      <img src="portable_blender.jpg" alt="">
+      <h3>Solar Panel 300W</h3>
+      <p>$320</p>
+      <button onclick="propage()">Order Now</button>
+    </div>
+  </div>
+
+  <button class="nav-btn prev">&#10094;</button>
+  <button class="nav-btn next">&#10095;</button>
+</div>
+
+</div>
+
+
+  <!-- Stats Section -->
+  <section id="stats" class="stats-section reveal">
+    <h2>Our Achievements</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="icon">👥</div>
+        <h3><span class="count" data-target="1200">0</span>+</h3>
+        <p>Happy Clients</p>
+      </div>
+      <div class="stat-box">
+        <div class="icon">✅</div>
+        <h3><span class="count" data-target="350">0</span>+</h3>
+        <p>Successful Contracts</p>
+      </div>
+      <div class="stat-box">
+        <div class="icon">⏳</div>
+        <h3><span class="count" data-target="25">0</span></h3>
+        <p>Pending Contracts</p>
+      </div>
+    </div>
+  </section>
+
+
+
+ <!-- Services -->
+  <section id="services" class="services-section">
+    <h2>Our Services</h2><br>
+    <div class="service-grid">
+      <div class="service reveal" id="serv">
+        <img src="ele1.jpg" alt="Installation">
+        <h3>House Wiring</h3>
+        <p>Expert personnel for all your house and offices, just book a service</p>
+        <button class="book-btn" onclick="openBooking('House Wiring')">Book Now</button>
+      </div>
+      <div class="service reveal" id="serv">
+        <img src="ele2.jpg" alt="Repair">
+        <h3>Troubleshooting</h3>
+        <p>With all house and office fault, we provide a comprehensive fixs and solutions</p>
+        <button class="book-btn" onclick="openBooking('Troubleshooting')">Book Now</button>
+      </div>
+      <div class="service reveal" id="serv">
+        <img src="ele3.jpg" alt="Maintenance">
+        <h3>Solar Installation</h3>
+        <p>We have expert solution to all your solar installation and service</p>
+        <button class="book-btn" onclick="openBooking('Solar Installation')">Book Now</button>
+      </div>
+      <div class="service reveal" id="serv">
+        <img src="ele4.jpg" alt="Sales">
+        <h3>Supply</h3>
+        <p>We do all the sales and supply of all electrical and electronic goods with delivery and pickups</p>
+        <button class="book-btn" onclick="openBooking('Supply')">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+
+
+<div class="body">
+  <div class="sponsor-section">
+  <div class="sponsor-header">🌟 Projects 🌟</div>
+
+  <div class="sponsor-slider">
+    <!-- track 1 -->
+    <div class="sponsor-track">
+      <div class="sponsor-item">
+        <h4>KOA Impact Ghana LTD</h4>
+        <p>Reefer container units maintenance(Assin central)</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Sintex Tank</h4>
+        <p>Air conditioner and Air cooled water chiller units maintenance</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Winners Chapel International</h4>
+        <p>Air conditioners services</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Eastern Quarries LTD</h4>
+        <p>Spilt Air Conditioners,Tippers, Pick-up car and Rock 6 Driller</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>GB Foods(Kpone)</h4>
+        <p>Air Conditioner,Chiller unit, Electrical Cabinet Air
+         Conditioner maintenance</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Family Paradise Mail (Tema Community 22) </h4>
+        <p>Provide Air Conditioners and Display fridge or mine 
+         chillers maintenance</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Salvation Ministries Church(Nuugua/Spintex/Medina branch)</h4>
+        <p>Provide Air Conditioners units
+           Services</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Scania West Africa(Takoradi branch)</h4>
+        <p>Provide Air Conditioners Units services</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>PolyKraft Ghana Ltd (Tema Industrial Area)</h4>
+        <p>Provide Cover cabinet cooling unit and Air Conditioners
+          unit maintenance</p>
+      </div>
+
+      <!-- duplicate for seamless loop -->
+      <div class="sponsor-item">
+        <h4>Jackie Hotel- Cape coast</h4>
+        <p>Air condition(R290- 140 AC units installed).</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Winners Chapel International</h4>
+        <p>Air conditioners services</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Eastern Quarries LTD</h4>
+        <p>Spilt Air Conditioners,Tippers, Pick-up car and Rock 6 Driller</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>GB Foods(Kpone)</h4>
+        <p>Air Conditioner,Chiller unit, Electrical Cabinet Air
+         Conditioner maintenance</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Family Paradise Mail (Tema Community 22) </h4>
+        <p>Provide Air Conditioners and Display fridge or mine 
+         chillers maintenance</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Salvation Ministries Church(Nuugua/Spintex/Medina branch)</h4>
+        <p>Provide Air Conditioners units
+           Services</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Fala Cold Store(Kasoa–Central Region)</h4>
+        <p>Provide Cold store (Design,constructed and maint.)</p>
+      </div>
+      <div class="sponsor-item">
+        <h4> Jeramiah Cold Store (Accra Odokor)</h4>
+        <p>Provide Cold store (Design, construction and maint.)</p>
+      </div>
+    
+      <div class="sponsor-item">
+        <h4>KOABAK Company Ltd Tema Spintex</h4>
+        <p>Provide–Supply of parts</p>
+      </div>
+      <div class="sponsor-item">
+        <h4>Dan Nkansah Ent.Accra</h4>
+        <p>provide Split Air conditioner maintenance
+         Uncounted ndividual Personal homes,Shops and offices across the country
+         </p>
+      </div>
+     
+    </div>
+  </div>
+</div>
+</div><br><br>
+
+
+<div id="bod">
+  <div class="container">
+     <h2 class="name slide-in delay-2">Owusu Boahene</h2>
+     <h3 class="name slide-in delay-4">Managing Director</h3>
+    <img src="t20.jpg" alt="Director" class="author-img slide-in delay-1">
+    <p class="role slide-in delay-3">Mr. Benjamin Owusu Boahene has over 16 years of professional experience, including 11 years of specialized training in refrigeration and air conditioning systems. He has held key roles such as Maintenance Planner and Engineering Coordinator at Pioneer Food Cannery (PFC), and Chiller Unit Technician at Frigo Ghana Ltd.
+Currently, Mr. Boahene serves as the Managing Director and Head of Business, with executive responsibilities spanning the overall operations, business development, project planning, and execution for the company.
+He brings extensive experience in procurement, design, construction, maintenance planning, and the installation of a wide range of HVAC and refrigeration systems. Mr. Boahene holds a Higher National Diploma (HND) in Mechanical Engineering (Refrigeration and Air Conditioning) from Accra Technical University.</p>
+  </div><br>
+</div>
+
+
+<div class="modal" id="bookingModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeBooking()">&times;</span>
+    <h3 id="bookingTitle">Book a Service</h3>
+    <form id="bookingForm">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="date" name="date" required>
+      <textarea name="message" placeholder="Additional Details" rows="4"></textarea>
+      <input type="hidden" name="subject" value="Service Booking">
+      <input type="hidden" name="service" id="serviceField">
+      <button type="submit">Confirm Booking</button>
+    </form>
+  </div>
+</div>
+
+
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2>Get In Touch</h2>
+  <form id="contactForm">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-btn" onclick="window.open('https://wa.me/233555508020','_blank')"><i class="fa-brands fa-whatsapp"></i></div>
+<div class="floating-btn scroll-top" id="scrollTopBtn"><i class="fa fa-arrow-up"></i></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Message sent successfully!</div>
+
+<!-- FOOTER -->
+<footer style="background:#161b22;text-align:center;padding:20px;border-top:1px solid #333;">
+  <p>&copy; 2025 ElectroHub Electricals | All Rights Reserved</p>
+</footer>
+
+
+
+<script>
+const icon = document.getElementById('icon');
+const navLinks = document.querySelector('.nav-links');
+const themeToggle = document.getElementById('themeToggle');
+const toast = document.getElementById('toast');
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+// ✅ Toast notification
+function showToast(type, message) {
+    const toast = document.getElementById('toast');
+    toast.className = `toast ${type} show`;
+    toast.textContent = message;
+
+    setTimeout(() => { toast.className = 'toast'; }, 4000);
+}
+
+// ✅ SEND FORM TO sendmail.php
+async function sendForm(form) {
+    const formData = new FormData(form);
+
+    try {
+        const res = await fetch('sendmail.php', {
+            method: 'POST',
+            body: formData
+        });
+
+        const text = await res.text();
+        let data = JSON.parse(text);
+
+        if (data.status === 'success') {
+            showToast('success', data.msg);
+            form.reset();
+            closeBooking();
+        } else {
+            showToast('error', data.msg || '❌ Failed to send message.');
+        }
+
+    } catch (err) {
+        showToast('error', '⚠️ Network error. Check connection.');
+    }
+}
+
+// ✅ CONTACT FORM
+document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    sendForm(e.target);
+});
+
+// ✅ BOOKING FORM
+document.getElementById('bookingForm').addEventListener('submit', e => {
+    e.preventDefault();
+    sendForm(e.target);
+});
+
+// ✅ OPEN BOOKING POPUP
+function openBooking(service) {
+    document.getElementById('bookingTitle').innerText = `Book: ${service}`;
+    document.getElementById('bookingModal').style.display = 'flex';
+    document.getElementById('serviceField').value = service;
+}
+
+// ✅ CLOSE BOOKING POPUP
+function closeBooking() {
+    document.getElementById('bookingModal').style.display = 'none';
+}
+
+
+
+// Load saved theme
+if(localStorage.getItem('theme') === 'light') setLightTheme(true);
+
+// Dark/light mode toggle
+themeToggle.addEventListener('click', ()=>{
+  const isLight = document.body.classList.toggle('light');
+  setLightTheme(isLight);
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+});
+function setLightTheme(isLight){
+  if(isLight){
+    document.documentElement.style.setProperty('--bg','#f9f9f9');
+    document.documentElement.style.setProperty('--bg-alt','#fff');
+    document.documentElement.style.setProperty('--text','#111');
+    themeToggle.innerHTML='<i class="fa-solid fa-sun"></i>';
+  } else {
+    document.documentElement.style.setProperty('--bg','#0d1117');
+    document.documentElement.style.setProperty('--bg-alt','#161b22');
+    document.documentElement.style.setProperty('--text','#eaeaea');
+    themeToggle.innerHTML='<i class="fa-solid fa-moon"></i>';
+  }
+}
+
+// Scroll top button
+window.addEventListener('scroll', ()=>{
+  scrollTopBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+});
+scrollTopBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+// Animated counters
+document.querySelectorAll('[data-count]').forEach(counter=>{
+  const update = ()=>{
+    const target = +counter.getAttribute('data-count');
+    const count = +counter.innerText;
+    const inc = target/100;
+    if(count < target){
+      counter.innerText = Math.ceil(count + inc);
+      setTimeout(update, 20);
+    } else { counter.innerText = target; }
+  };
+  update();
+});
+
+// Contact form toast
+document.getElementById('contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  toast.classList.add('show');
+  setTimeout(()=> toast.classList.remove('show'), 2500);
+});
+</script>
+
+<script>
+const slider = document.getElementById('slider');
+const slides = document.querySelectorAll('.slide');
+const nextBtn = document.querySelector('.next');
+const prevBtn = document.querySelector('.prev');
+
+let index = 0;
+
+// Clone first and last slide for smooth looping
+const firstClone = slides[0].cloneNode(true);
+const lastClone = slides[slides.length - 1].cloneNode(true);
+slider.appendChild(firstClone);
+slider.insertBefore(lastClone, slides[0]);
+
+let totalSlides = document.querySelectorAll('.slide').length;
+slider.style.transform = `translateX(-100%)`;
+index = 1;
+
+function moveToSlide() {
+  slider.style.transition = 'transform 0.7s ease-in-out';
+  slider.style.transform = `translateX(-${index * 100}%)`;
+}
+
+function nextSlide() {
+  index++;
+  moveToSlide();
+}
+
+function prevSlide() {
+  index--;
+  moveToSlide();
+}
+
+// Infinite loop handling
+slider.addEventListener('transitionend', () => {
+  if (index === totalSlides - 1) {
+    slider.style.transition = 'none';
+    index = 1;
+    slider.style.transform = `translateX(-${index * 100}%)`;
+  }
+  if (index === 0) {
+    slider.style.transition = 'none';
+    index = totalSlides - 2;
+    slider.style.transform = `translateX(-${index * 100}%)`;
+  }
+});
+
+// Buttons
+nextBtn.addEventListener('click', nextSlide);
+prevBtn.addEventListener('click', prevSlide);
+
+// Auto slide
+setInterval(() => {
+  nextSlide();
+}, 4000);
+
+</script>
+
+<script>
+ // Counter Logic
+    const counters = document.querySelectorAll(".count");
+
+    function animateCounter(counter) {
+      const target = parseInt(counter.getAttribute("data-target"), 10);
+      if (isNaN(target)) return;
+
+      let count = 0;
+      const increment = Math.ceil(target / 100);
+
+      function update() {
+        count += increment;
+        if (count >= target) {
+          counter.textContent = target;
+          setTimeout(() => {
+            counter.textContent = "0";
+            animateCounter(counter); // Loop again after 2 seconds
+          }, 2000);
+        } else {
+          counter.textContent = count;
+          requestAnimationFrame(update);
+        }
+      }
+
+      update();
+    }
+
+    function startCountersWhenVisible() {
+      counters.forEach(counter => {
+        const top = counter.getBoundingClientRect().top;
+        const bottom = counter.getBoundingClientRect().bottom;
+        if (
+          top < window.innerHeight &&
+          bottom > 0 &&
+          !counter.classList.contains("started")
+        ) {
+          counter.classList.add("started");
+          animateCounter(counter);
+        }
+      });
+    }
+
+    window.addEventListener("scroll", startCountersWhenVisible);
+    window.addEventListener("DOMContentLoaded", startCountersWhenVisible);
+  </script>
+
+  <script>
+const getStartedBtn = document.getElementById('getStartedBtn');
+const choiceButtons = document.getElementById('choiceButtons');
+const serviceBtn = document.getElementById('serviceBtn');
+const productBtn = document.getElementById('productBtn');
+
+getStartedBtn.addEventListener('click', () => {
+  getStartedBtn.style.display = 'none';
+  choiceButtons.classList.add('show');
+});
+
+serviceBtn.addEventListener('click', () => {
+  document.querySelector('#services').scrollIntoView({ behavior: 'smooth' });
+});
+
+productBtn.addEventListener('click', () => {
+  window.location.href = 'product.php';
+});
+</script>
+
+ <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, {
+      threshold: 0.5,
+    });
+
+    document.querySelectorAll('.slide-in').forEach(el => observer.observe(el));
+  </script>
+
+  <script>
+  function propage(){
+    window.location.href = "product.php";
+  }
+  </script>
+
+
+
+</body>
+</html>

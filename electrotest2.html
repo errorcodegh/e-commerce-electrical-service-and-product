@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroHub Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --primary: #f1c40f;
+  --bg-dark: #0d1117;
+  --bg-light: #161b22;
+  --text-light: #f8f8f8;
+}
+
+/* BASE */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+/* HEADER */
+header {
+  background: var(--bg-light);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+}
+
+header h1 {
+  color: var(--primary);
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.cart {
+  cursor: pointer;
+  position: relative;
+  font-size: 1.5rem;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: var(--primary);
+  color: #000;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* STORE GRID */
+.store {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.product {
+  background: var(--bg-light);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+}
+
+.product img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.product-content {
+  padding: 1rem;
+  text-align: center;
+}
+
+.product-content h3 {
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.product-content p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin: 0.5em 0;
+}
+
+.product-content button {
+  background: var(--primary);
+  color: #000;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.product-content button:hover {
+  background: #f9e26a;
+}
+
+/* CART MODAL */
+.cart-modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 17, 23, 0.95);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  z-index: 20;
+}
+
+.cart-modal.active {
+  display: flex;
+}
+
+.cart-box {
+  background: var(--bg-light);
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+.cart-items {
+  margin-top: 1em;
+  max-height: 200px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.cart-items div {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.5em 0;
+}
+
+.total {
+  font-weight: bold;
+  color: var(--primary);
+  margin-top: 1em;
+}
+
+.cart-box button {
+  margin-top: 1.2em;
+  background: var(--primary);
+  color: #000;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.close-btn {
+  margin-top: 1em;
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.1rem;
+  }
+  .product img {
+    height: 150px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1><i class="fa-solid fa-bolt"></i> ElectroHub Store</h1>
+  <div class="cart" id="cart-btn">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span class="cart-count" id="cart-count">0</span>
+  </div>
+</header>
+
+<!-- STORE SECTION -->
+<section class="store">
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&w=800&q=60" alt="">
+    <div class="product-content">
+      <h3>Electrical Wire Roll</h3>
+      <p>$30</p>
+      <button onclick="addToCart('Electrical Wire Roll', 30)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1621905252477-4f6e8f7f52df?auto=format&fit=crop&w=800&q=60" alt="">
+    <div class="product-content">
+      <h3>Power Extension Board</h3>
+      <p>$25</p>
+      <button onclick="addToCart('Power Extension Board', 25)">Add to Cart</button>
+    </div>
+  </div>
+
+   <div class="product">
+    <img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&w=800&q=60" alt="">
+    <div class="product-content">
+      <h3>Electrical Wire Roll</h3>
+      <p>$30</p>
+      <button onclick="addToCart('Electrical Wire Roll', 30)">Add to Cart</button>
+    </div>
+  </div>
+
+   <div class="product">
+    <img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&w=800&q=60" alt="">
+    <div class="product-content">
+      <h3>Electrical Wire Roll</h3>
+      <p>$30</p>
+      <button onclick="addToCart('Electrical Wire Roll', 30)">Add to Cart</button>
+    </div>
+  </div>
+
+     <div class="product">
+    <img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&w=800&q=60" alt="">
+    <div class="product-content">
+      <h3>Electrical Wire Roll</h3>
+      <p>$30</p>
+      <button onclick="addToCart('Electrical Wire Roll', 30)">Add to Cart</button>
+    </div>
+  </div>
+
+   <div class="product">
+    <img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&fit=crop&w=800&q=60" alt="">
+    <div class="product-content">
+      <h3>Electrical Wire Roll</h3>
+      <p>$30</p>
+      <button onclick="addToCart('Electrical Wire Roll', 30)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1597006163336-c38e8f3dcdf4?auto=format&fit=crop&w=800&q=60" alt="">
+    <div class="product-content">
+      <h3>Electric Drill</h3>
+      <p>$80</p>
+      <button onclick="addToCart('Electric Drill', 80)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://images.unsplash.com/photo-1622547748225-4c3b56522b67?auto=format&fit=crop&w=800&q=60" alt="">
+    <div class="product-content">
+      <h3>Ceiling Fan</h3>
+      <p>$45</p>
+      <button onclick="addToCart('Ceiling Fan', 45)">Add to Cart</button>
+    </div>
+
+
+
+  </div>
+</section>
+
+<!-- CART MODAL -->
+<div class="cart-modal" id="cart-modal">
+  <div class="cart-box">
+    <h2>Your Cart</h2>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="total" id="cart-total">Total: $0</div>
+    <button onclick="placeOrder()">Place Order</button>
+    <button class="close-btn" onclick="toggleCart()">Close</button>
+  </div>
+</div>
+
+<script>
+let cart = [];
+const cartBtn = document.getElementById('cart-btn');
+const cartModal = document.getElementById('cart-modal');
+const cartItems = document.getElementById('cart-items');
+const cartCount = document.getElementById('cart-count');
+const cartTotal = document.getElementById('cart-total');
+
+function addToCart(name, price) {
+  cart.push({ name, price });
+  updateCart();
+}
+
+function updateCart() {
+  cartItems.innerHTML = "";
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price;
+    cartItems.innerHTML += `
+      <div>
+        <span>${item.name}</span>
+        <span>$${item.price}</span>
+      </div>
+    `;
+  });
+  cartCount.innerText = cart.length;
+  cartTotal.innerText = `Total: $${total}`;
+}
+
+cartBtn.addEventListener('click', () => toggleCart());
+
+function toggleCart() {
+  cartModal.classList.toggle('active');
+}
+
+function placeOrder() {
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+  alert("Order placed successfully! Thank you for shopping with ElectroHub ⚡");
+  cart = [];
+  updateCart();
+  toggleCart();
+}
+</script>
+
+</body>
+</html>

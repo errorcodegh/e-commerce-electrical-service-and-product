@@ -1,0 +1,186 @@
+<!-- ✅ NAVBAR -->
+<nav class="navbar">
+  <div class="logo"><i class="fa-solid fa-bolt"></i> ElectroHub</div>
+
+  <!-- Desktop Links -->
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#services">Products</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle"><i class="fa-solid fa-moon"></i></button>
+
+  <!-- Mobile Menu Icon -->
+  <button id="menuIcon"><i class="fa fa-bars"></i></button>
+</nav>
+
+<!-- ✅ MOBILE POPUP MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="menu-header">
+    <span class="menu-title"><i class="fa-solid fa-bolt"></i> ElectroHub Menu</span>
+    <button id="closeMenu"><i class="fa fa-times"></i></button>
+  </div>
+
+  <ul>
+    <li><a href="#hero">🏠 Home</a></li>
+    <li><a href="#services">🛒 Products</a></li>
+    <li><a href="#contact">📞 Contact</a></li>
+    <li><a href="#reviews">⭐ Reviews</a></li>
+    <li><a href="#about">  About</a></li>
+  </ul>
+</div>
+
+<style>
+/* =======================
+      BASE NAVBAR
+======================== */
+.navbar {
+  background: #0d1117;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #f1c40f;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Desktop Links */
+.nav-links {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #eee;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #f1c40f;
+}
+
+#menuIcon {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  margin-right: 12px;
+}
+
+/* =======================
+    MOBILE POPUP MENU
+======================== */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 85%;
+  height: 100vh;
+  background: #161b22;
+  color: white;
+  padding: 20px;
+  transition: 0.4s ease-in-out;
+  z-index: 10000;
+  box-shadow: -5px 0 18px rgba(0,0,0,0.5);
+  border-radius: 12px 0 0 12px;
+}
+
+.mobile-menu.open {
+  right: 0;
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.menu-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #f1c40f;
+}
+
+#closeMenu {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: white;
+}
+
+.mobile-menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.mobile-menu ul li {
+  padding: 14px 0;
+  border-bottom: 1px solid #333;
+}
+
+.mobile-menu ul li a {
+  color: #f8f8f8;
+  text-decoration: none;
+  font-size: 1.05rem;
+  display: block;
+}
+
+.mobile-menu ul li a:hover {
+  color: #f1c40f;
+}
+
+/* Hide desktop menu on mobile */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  #menuIcon {
+    display: block;
+  }
+}
+</style>
+
+<script>
+// ✅ Open Menu
+document.getElementById("menuIcon").onclick = () => {
+  document.getElementById("mobileMenu").classList.add("open");
+};
+
+// ✅ Close Menu
+document.getElementById("closeMenu").onclick = () => {
+  document.getElementById("mobileMenu").classList.remove("open");
+};
+
+// ✅ Close Menu when clicking any link
+document.querySelectorAll(".mobile-menu a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("mobileMenu").classList.remove("open");
+  });
+});
+</script>
